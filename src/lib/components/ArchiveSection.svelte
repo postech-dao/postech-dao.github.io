@@ -87,7 +87,7 @@
               <div class:archive-entry--highlight={normalizedQuery && (entry.name.toLowerCase().includes(normalizedQuery) || entry.handle.toLowerCase().includes(normalizedQuery))} class="archive-entry">
                 <div class="archive-entry__header">
                   <span class="archive-entry__name">{entry.name}</span>
-                  <span class="archive-entry__handle">@{entry.handle}</span>
+                  {#if entry.handle}<span class="archive-entry__handle">@{entry.handle}</span>{/if}
                 </div>
                 <div class="archive-entry__roles">
                   {#each entry.roles as role}
