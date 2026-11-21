@@ -1,4 +1,4 @@
-import type { TimelineYear } from '$lib/types';
+import type { TimelineYear } from '#lib/types.ts';
 
 export const aboutIntroKeys = ['about.intro1', 'about.intro2', 'about.intro3'] as const;
 

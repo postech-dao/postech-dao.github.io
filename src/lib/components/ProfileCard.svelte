@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { withBase } from '$lib/utils/assets';
-  import type { ProfileMember } from '$lib/types';
+  import { asset } from '$app/paths';
+  import type { ProfileMember } from '#lib/types.ts';
   export let member: ProfileMember;
 </script>
 
 <article class="card card--horizontal">
   <div class="card__media card__media--profile">
     <div class="card__image-wrapper card__image-wrapper--profile">
-      <img src={withBase(`/${member.image}`)} alt={member.name} />
+      <img src={asset(member.image)} alt={member.name} />
     </div>
   </div>
   <div class="card__content">

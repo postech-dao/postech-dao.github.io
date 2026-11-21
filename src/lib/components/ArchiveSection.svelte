@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { browser } from '$app/environment';
-  import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
-  import type { ArchiveEra } from '$lib/types';
-  import { buildProfileSearchUrl, readProfileSearch } from '$lib/utils/profile-search';
+  import { browser } from '$app/env';
+  import { afterNavigate, goto } from '$app/navigation';
+  import { page } from '$app/state';
+  import type { ArchiveEra } from '#lib/types.ts';
+  import { buildProfileSearchUrl, readProfileSearch } from '#lib/utils/profile-search.ts';
 
-  export let eras: ArchiveEra[] = [];
+  let { eras = [] }: { eras?: ArchiveEra[] } = $props();
 
   const roleBadgeMap: Record<string, { css: string; label: string }> = {
     dev: { css: 'dev', label: 'Dev' },
@@ -23,37 +23,48 @@
     director: { css: 'director', label: 'Director' }
   };
 
-  let query = '';
-  let syncedQuery = '';
+  let query = $state('');
+  let searchInput: HTMLInputElement;
+  const url = $derived(page.shallow?.url ?? page.url);
 
-  $: currentUrlQuery = browser ? readProfileSearch($page.url) : '';
-  $: if (currentUrlQuery !== syncedQuery) {
-    syncedQuery = currentUrlQuery;
-    query = currentUrlQuery;
-  }
-
-  $: if (browser && query !== syncedQuery) {
-    void goto(buildProfileSearchUrl($page.url, query), {
-      replaceState: true,
-      keepFocus: true,
-      noScroll: true,
-      invalidateAll: false
+  if (browser) {
+    afterNavigate(({ type, shallow }) => {
+      // Our shallow replacements must preserve the text still being typed.
+      if (type !== 'goto' || !shallow) query = readProfileSearch(url);
     });
   }
 
-  $: normalizedQuery = query.trim().toLowerCase();
-  $: filteredEras = !normalizedQuery
-    ? eras
-    : eras
-        .map((era) => ({
-          ...era,
-          entries: era.entries.filter((entry) =>
-            entry.name.toLowerCase().includes(normalizedQuery) || entry.handle.toLowerCase().includes(normalizedQuery)
-          )
-        }))
-        .filter((era) => era.entries.length > 0);
-  $: totalMatches = filteredEras.reduce((sum, era) => sum + era.entries.length, 0);
+  function updateSearch(value: string, composing = false) {
+    const changed = query.trim() !== value.trim();
+    query = value;
+    if (!composing && (changed || value.trim() !== readProfileSearch(url))) {
+      void goto(buildProfileSearchUrl(url, value), { shallow: true, replace: true, reset: false });
+    }
+  }
+
+  function clearSearch() {
+    updateSearch('');
+    searchInput.focus({ preventScroll: true });
+  }
+
+  const normalizedQuery = $derived(query.trim().toLowerCase());
+  const filteredEras = $derived(
+    !normalizedQuery
+      ? eras
+      : eras
+          .map((era) => ({
+            ...era,
+            entries: era.entries.filter((entry) =>
+              entry.name.toLowerCase().includes(normalizedQuery) ||
+              entry.handle.toLowerCase().includes(normalizedQuery)
+            ),
+          }))
+          .filter((era) => era.entries.length > 0)
+  );
+  const totalMatches = $derived(filteredEras.reduce((sum, era) => sum + era.entries.length, 0));
 </script>
+
+<svelte:window onpopstate={() => { query = readProfileSearch(window.location); }} />
 
 <section class="section profile-section" id="contribution-archive">
   <div class="container">
@@ -68,8 +79,14 @@
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.35-4.35" />
         </svg>
-        <input bind:value={query} type="text" class="archive-search__input" placeholder="이름 또는 Discord 핸들로 검색..." id="archive-search" />
-        <button class="archive-search__clear" type="button" on:click={() => (query = '')} hidden={!query}>&times;</button>
+        <input
+          bind:this={searchInput}
+          value={query}
+          oninput={(event) => updateSearch(event.currentTarget.value, event instanceof InputEvent && event.isComposing)}
+          oncompositionend={(event) => updateSearch(event.currentTarget.value)}
+          type="text" class="archive-search__input" placeholder="이름 또는 Discord 핸들로 검색..." id="archive-search"
+        />
+        <button class="archive-search__clear" type="button" onclick={clearSearch} hidden={!query}>&times;</button>
       </div>
       <span class="archive-search__result">{normalizedQuery ? (totalMatches > 0 ? `${totalMatches}개의 결과` : '검색 결과가 없습니다') : ''}</span>
     </div>

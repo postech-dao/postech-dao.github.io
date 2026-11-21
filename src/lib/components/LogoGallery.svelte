@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { LogoItem } from '$lib/types';
-  import { withBase } from '$lib/utils/assets';
+  import { asset } from '$app/paths';
+  import type { LogoItem } from '#lib/types.ts';
   export let items: LogoItem[] = [];
 </script>
 
@@ -14,13 +14,13 @@
       {#each items as item}
         <article class="card">
           <div class="card__image-wrapper card__image-wrapper--logo-preview">
-            <img src={withBase(`/${item.image}`)} alt={item.alt} class="card__image--contain" />
+            <img src={asset(item.image)} alt={item.alt} class="card__image--contain" />
           </div>
           <div class="card__content">
             <span class="card__tag">{item.tag}</span>
             <h3 class="card__title">{item.title}</h3>
             <div class="mt-md">
-              <a href={withBase(`/${item.image}`)} download class="btn btn--secondary">Download PNG</a>
+              <a href={asset(item.image)} download class="btn btn--secondary">Download PNG</a>
             </div>
           </div>
         </article>

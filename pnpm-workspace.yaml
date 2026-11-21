@@ -1,2 +1,5 @@
 allowBuilds:
   esbuild: true
+engineStrict: true
+minimumReleaseAgeExclude:
+  - svelte@5.59.1

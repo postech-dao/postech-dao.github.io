@@ -1,7 +1,7 @@
 export const homeDestinations = [
   {
     id: 'about',
-    href: '/about/',
+    href: 'about/',
     titleKey: 'landing.aboutTitle',
     title: 'PDAO 소개',
     descriptionKey: 'landing.exploreAbout',
@@ -9,7 +9,7 @@ export const homeDestinations = [
   },
   {
     id: 'assets',
-    href: '/assets/',
+    href: 'assets/',
     titleKey: 'landing.assetsTitle',
     title: 'Poppin·로고',
     descriptionKey: 'landing.exploreAssets',
@@ -17,7 +17,7 @@ export const homeDestinations = [
   },
   {
     id: 'profile',
-    href: '/profile/',
+    href: 'profile/',
     titleKey: 'landing.peopleTitle',
     title: '멤버',
     descriptionKey: 'landing.explorePeople',

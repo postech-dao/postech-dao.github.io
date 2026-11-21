@@ -1,8 +1,8 @@
 <script lang="ts">
-  import HeroSection from '$lib/components/HeroSection.svelte';
-  import LogoGallery from '$lib/components/LogoGallery.svelte';
-  import PoppinSlider from '$lib/components/PoppinSlider.svelte';
-  import { logoItems, poppinItems } from '$lib/data/assets';
+  import HeroSection from '#lib/components/HeroSection.svelte';
+  import LogoGallery from '#lib/components/LogoGallery.svelte';
+  import PoppinSlider from '#lib/components/PoppinSlider.svelte';
+  import { logoItems, poppinItems } from '#lib/data/assets.ts';
 </script>
 
 <svelte:head>

@@ -2,7 +2,11 @@
   "name": "postech-dao.github.io",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.8.0",
+  "packageManager": "pnpm@12.21.0",
+  "imports": {
+    "#lib": "./src/lib/index.ts",
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "sync": "svelte-kit sync",
     "prepare-static": "node --experimental-strip-types scripts/prepare-static.ts",
@@ -14,7 +18,7 @@
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "svelte-check --fail-on-warnings",
+    "check": "svelte-check --tsgo --fail-on-warnings",
     "test": "vitest run",
     "lint": "biome check biome.json package.json scripts src .github",
     "lint:fix": "biome check --write biome.json package.json scripts src .github",
@@ -22,20 +26,21 @@
     "ci": "biome ci biome.json package.json scripts src .github"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.14",
+    "@biomejs/biome": "^2.6.8",
     "@fontsource/roboto": "^5.3.0",
-    "@sveltejs/adapter-static": "^3.0.10",
-    "@sveltejs/kit": "^2.70.3",
-    "@sveltejs/vite-plugin-svelte": "^7.3.0",
-    "@types/node": "^26.6.1",
-    "@types/three": "^0.186.0",
-    "i18next": "^26.4.2",
-    "i18next-http-backend": "^4.0.2",
-    "svelte": "^5.57.0",
-    "svelte-check": "^4.7.6",
-    "three": "^0.186.0",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@types/node": "^26.6.6",
+    "@types/three": "^0.187.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "i18next": "^27.2.2",
+    "i18next-http-backend": "^4.1.0",
+    "svelte": "^5.59.1",
+    "svelte-check": "^4.7.8",
+    "three": "^0.187.0",
     "typescript": "^6.0.3",
-    "vite": "^8.3.0",
-    "vitest": "^5.0.1"
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
   }
 }

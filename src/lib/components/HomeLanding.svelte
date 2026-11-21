@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { withBase } from '$lib/utils/assets';
+  import { asset, resolve } from '$app/paths';
 
   onMount(() => {
     let active = true;
     let cleanup = () => {};
-    void import('$lib/legacy/hero-3d').then((module) => {
+    void import('#lib/legacy/hero-3d.ts').then((module) => {
       if (active) cleanup = module.initHero3D();
     });
     return () => {
@@ -29,7 +29,7 @@
           <span data-i18n="landing.join">커뮤니티 참여하기</span>
           <span class="btn__arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="text-link" href={withBase('/about/')}>
+        <a class="text-link" href={resolve('about/')}>
           <span data-i18n="landing.about">PDAO 알아보기</span><span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -38,7 +38,7 @@
     <div class="landing-hero__visual">
       <div class="landing-hero__orbit" aria-hidden="true"></div>
       <div id="hero-3d-container" class="hero__3d" role="img" aria-label="PDAO logo">
-        <img class="hero__3d-fallback" src={withBase('/images/logo/hero-outline.svg')} alt="" />
+        <img class="hero__3d-fallback" src={asset('images/logo/hero-outline.svg')} alt="" />
       </div>
     </div>
   </div>

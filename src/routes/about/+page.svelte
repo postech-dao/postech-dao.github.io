@@ -1,7 +1,7 @@
 <script lang="ts">
-  import HeroSection from '$lib/components/HeroSection.svelte';
-  import HistoryTimeline from '$lib/components/HistoryTimeline.svelte';
-  import { aboutIntroKeys, historyYears } from '$lib/data/history';
+  import HeroSection from '#lib/components/HeroSection.svelte';
+  import HistoryTimeline from '#lib/components/HistoryTimeline.svelte';
+  import { aboutIntroKeys, historyYears } from '#lib/data/history.ts';
 
   const introFallbacks = [
     'PDAO는 POSTECH(Pohang University of Science and Technology, 포항공과대학교)를 기점으로 한 크립토·블록체인 커뮤니티입니다.',

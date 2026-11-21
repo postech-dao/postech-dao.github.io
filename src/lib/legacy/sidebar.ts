@@ -1,4 +1,4 @@
-import { changeLanguage, getCurrentLanguage } from '$lib/legacy/i18n';
+import { changeLanguage, getCurrentLanguage } from '#lib/legacy/i18n.ts';
 
 let sidebarInitialized = false;
 

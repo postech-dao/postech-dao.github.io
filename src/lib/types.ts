@@ -1,3 +1,5 @@
+import type { AssetPath } from '$app/types';
+
 export type SocialPlatform = 'x' | 'linkedin' | 'github' | 'telegram';
 
 export interface SocialLink {
@@ -10,7 +12,7 @@ export interface ProfileMember {
   name: string;
   alias?: string;
   tag: string;
-  image: string;
+  image: AssetPath;
   socials: SocialLink[];
   bio: string[];
 }
@@ -33,13 +35,13 @@ export interface TimelineYear {
 
 export interface AssetItem {
   title: string;
-  image: string;
+  image: AssetPath;
 }
 
 export interface LogoItem {
   tag: string;
   title: string;
-  image: string;
+  image: AssetPath;
   alt: string;
 }
 

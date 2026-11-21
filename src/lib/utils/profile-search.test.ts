@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildProfileSearchUrl, readProfileSearch } from './profile-search';
+import { buildProfileSearchUrl, readProfileSearch } from './profile-search.ts';
 
 describe('readProfileSearch', () => {
   it('returns the current search query from the url', () => {
@@ -27,5 +27,18 @@ describe('buildProfileSearchUrl', () => {
     expect(
       buildProfileSearchUrl(new URL('https://dao.postech.ac.kr/profile/?search=Junha+Yang'), '   '),
     ).toBe('/profile/');
+  });
+
+  it('edits a copy and preserves the base, repeated parameters, and fragment', () => {
+    const href = 'https://example.org/v2/profile/?ref=a&search=old&ref=b#contribution-archive';
+    const location = Object.freeze({ href });
+    expect(readProfileSearch(location)).toBe('old');
+    expect(buildProfileSearchUrl(location, '  한 글  ')).toBe(
+      '/v2/profile/?ref=a&search=%ED%95%9C+%EA%B8%80&ref=b#contribution-archive',
+    );
+    expect(buildProfileSearchUrl(location, '')).toBe(
+      '/v2/profile/?ref=a&ref=b#contribution-archive',
+    );
+    expect(readProfileSearch(location)).toBe('old');
   });
 });

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { homeDestinations } from '$lib/data/home';
-  import { profileSections } from '$lib/data/profile';
-  import { withBase } from '$lib/utils/assets';
+  import { asset, resolve } from '$app/paths';
+  import { homeDestinations } from '#lib/data/home.ts';
+  import { profileSections } from '#lib/data/profile.ts';
 
   const people = profileSections
     .filter((section) => section.id === 'founder' || section.id === 'organizer')
@@ -16,17 +16,17 @@
 
     <div class="destination-grid">
       {#each homeDestinations as destination}
-        <a class={'destination destination--' + destination.id} href={withBase(destination.href)}>
+        <a class={'destination destination--' + destination.id} href={resolve(destination.href)}>
           <span class="round-arrow" aria-hidden="true">↗</span>
           <div class="destination__visual" aria-hidden="true">
             {#if destination.id === 'about'}
               <span class="destination__year">2022</span>
             {:else if destination.id === 'assets'}
-              <img class="destination__poppin" src={withBase('/images/poppin/12.png')} alt="" loading="lazy" />
+              <img class="destination__poppin" src={asset('images/poppin/12.png')} alt="" loading="lazy" />
             {:else}
               <div class="destination__people">
                 {#each people as person}
-                  <img src={withBase('/' + person.image)} alt="" loading="lazy" />
+                  <img src={asset(person.image)} alt="" loading="lazy" />
                 {/each}
               </div>
             {/if}

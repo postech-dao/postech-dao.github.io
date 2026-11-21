@@ -1,9 +1,9 @@
 <script lang="ts">
-  import CTASection from '$lib/components/CTASection.svelte';
-  import HomeLanding from '$lib/components/HomeLanding.svelte';
-  import LandingExplore from '$lib/components/LandingExplore.svelte';
-  import MediumFeed from '$lib/components/MediumFeed.svelte';
-  import type { MediumPost } from '$lib/types';
+  import CTASection from '#lib/components/CTASection.svelte';
+  import HomeLanding from '#lib/components/HomeLanding.svelte';
+  import LandingExplore from '#lib/components/LandingExplore.svelte';
+  import MediumFeed from '#lib/components/MediumFeed.svelte';
+  import type { MediumPost } from '#lib/types.ts';
 
   export let data: { posts: MediumPost[] };
 </script>

@@ -1,5 +1,40 @@
-import { describe, expect, it } from 'vitest';
-import { isSidebarAnchorActive, pickActiveSectionHash } from './shell';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { isSidebarAnchorActive, pickActiveSectionHash, setActiveNav } from './shell.ts';
+
+describe('setActiveNav', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it.each(['', '/preview', '/profile/preview'])('matches groups and sections at "%s"', (base) => {
+    const group = {
+      pathname: `${base}/profile/`,
+      dataset: { page: 'profile' },
+      classList: { toggle: vi.fn() },
+    };
+    const section = {
+      href: `https://example.com${base}/profile/#organizer`,
+      classList: { toggle: vi.fn() },
+    };
+    const links = { '.nav-link': [section], '.nav-group__title--link[data-page]': [group] };
+    vi.stubGlobal('document', {
+      querySelectorAll: (selector: keyof typeof links) => links[selector] ?? [],
+    });
+
+    setActiveNav(`${base}/profile`, '#organizer');
+    expect(group.classList.toggle).toHaveBeenLastCalledWith('active', true);
+    expect(section.classList.toggle).toHaveBeenLastCalledWith('active', true);
+
+    setActiveNav(`${base}/profile/archive/`, '#organizer');
+    expect(group.classList.toggle).toHaveBeenLastCalledWith('active', true);
+    expect(section.classList.toggle).toHaveBeenLastCalledWith('active', false);
+
+    for (const path of [`${base}/`, `${base}/profile-other/`]) {
+      setActiveNav(path, '');
+      expect(group.classList.toggle).toHaveBeenLastCalledWith('active', false);
+    }
+  });
+});
 
 describe('isSidebarAnchorActive', () => {
   it('does not activate all profile anchors when there is no hash', () => {

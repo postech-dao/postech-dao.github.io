@@ -1,18 +1,20 @@
 import i18next from 'i18next';
-import HttpBackend from 'i18next-http-backend';
-import { base } from '$app/paths';
+import HttpBackend, { type HttpBackendOptions } from 'i18next-http-backend';
+import { asset } from '$app/paths';
 
 let initialized = false;
 
 export async function initI18n(): Promise<void> {
   if (!initialized) {
     const savedLang = localStorage.getItem('language') ?? 'ko';
-    await i18next.use(HttpBackend).init({
+    await i18next.use(HttpBackend).init<HttpBackendOptions>({
       lng: savedLang,
+      supportedLngs: ['ko', 'en'],
       fallbackLng: 'ko',
       debug: false,
       backend: {
-        loadPath: `${base}/locales/{{lng}}/translation.json`,
+        loadPath: ([language]) =>
+          asset(language === 'en' ? 'locales/en/translation.json' : 'locales/ko/translation.json'),
       },
     });
     initialized = true;

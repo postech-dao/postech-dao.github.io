@@ -1,4 +1,4 @@
-import type { AssetItem, LogoItem } from '$lib/types';
+import type { AssetItem, LogoItem } from '#lib/types.ts';
 
 export const poppinItems: AssetItem[] = [
   { title: 'GOOD! Poppin', image: 'images/poppin/10.png' },

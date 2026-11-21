@@ -1,4 +1,4 @@
-import type { ProfileSectionData } from '$lib/types';
+import type { ProfileSectionData } from '#lib/types.ts';
 
 export const profileSections: ProfileSectionData[] = [
   {

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { withBase } from '$lib/utils/assets';
-  import type { AssetItem } from '$lib/types';
+  import { asset } from '$app/paths';
+  import type { AssetItem } from '#lib/types.ts';
 
   export let items: AssetItem[] = [];
   let slider: HTMLDivElement | null = null;
@@ -60,11 +60,11 @@
   <div class="poppin-slider" id="poppinSlider" bind:this={slider}>
     {#each items as item}
       <div class="poppin-card">
-        <img src={withBase(`/${item.image}`)} alt="Poppin Character" class="poppin-card__image" />
+        <img src={asset(item.image)} alt="Poppin Character" class="poppin-card__image" />
         <div class="poppin-card__content">
           <h3 class="poppin-card__title">{item.title}</h3>
         </div>
-        <a href={withBase(`/${item.image}`)} download class="poppin-card__action">Download</a>
+        <a href={asset(item.image)} download class="poppin-card__action">Download</a>
       </div>
     {/each}
   </div>

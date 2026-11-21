@@ -4,16 +4,16 @@
   import '@fontsource/roboto/500.css';
   import '@fontsource/roboto/700.css';
   import '@fontsource/roboto/900.css';
-  import '$lib/legacy-css/assets/style.css';
-  import '$lib/legacy-css/assets/components/poppin-slider.css';
+  import '#lib/legacy-css/assets/style.css';
+  import '#lib/legacy-css/assets/components/poppin-slider.css';
 
   import { onMount, tick } from 'svelte';
   import { afterNavigate } from '$app/navigation';
-  import Sidebar from '$lib/components/Sidebar.svelte';
-  import Footer from '$lib/components/Footer.svelte';
-  import { initI18n, translatePage } from '$lib/legacy/i18n';
-  import { initSidebar } from '$lib/legacy/sidebar';
-  import { initScrollAwareNav, setActiveNav } from '$lib/legacy/shell';
+  import Sidebar from '#lib/components/Sidebar.svelte';
+  import Footer from '#lib/components/Footer.svelte';
+  import { initI18n, translatePage } from '#lib/legacy/i18n.ts';
+  import { initSidebar } from '#lib/legacy/sidebar.ts';
+  import { initScrollAwareNav, setActiveNav } from '#lib/legacy/shell.ts';
 
   let cleanupScrollAwareNav = () => {};
 

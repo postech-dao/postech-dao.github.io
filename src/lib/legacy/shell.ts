@@ -70,12 +70,16 @@ export function setActiveNav(
   activeHash: string = currentHash,
 ): void {
   const normalized = normalizePath(currentPath);
-  const pageName =
-    normalized === '/' ? 'index' : normalized.split('/').filter(Boolean)[0] || 'index';
 
-  document.querySelectorAll<HTMLElement>('.nav-group__title--link[data-page]').forEach((link) => {
-    link.classList.toggle('active', link.dataset.page === pageName);
-  });
+  document
+    .querySelectorAll<HTMLAnchorElement>('.nav-group__title--link[data-page]')
+    .forEach((link) => {
+      const groupPath = normalizePath(link.pathname);
+      const active =
+        normalized === groupPath ||
+        (link.dataset.page !== 'index' && normalized.startsWith(`${groupPath}/`));
+      link.classList.toggle('active', active);
+    });
 
   document.querySelectorAll<HTMLAnchorElement>('.nav-link').forEach((link) => {
     const active = isSidebarAnchorActive(currentPath, currentHash, link.href, activeHash);

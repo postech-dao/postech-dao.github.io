@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { TimelineYear } from '$lib/types';
+  import type { TimelineYear } from '#lib/types.ts';
   export let years: TimelineYear[] = [];
   let activeYear = years[0]?.year ?? '';
 

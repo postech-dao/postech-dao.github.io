@@ -1,11 +1,11 @@
 <script lang="ts">
-  import ArchiveSection from '$lib/components/ArchiveSection.svelte';
-  import CTASection from '$lib/components/CTASection.svelte';
-  import HeroSection from '$lib/components/HeroSection.svelte';
-  import ProfileIconSprite from '$lib/components/ProfileIconSprite.svelte';
-  import ProfileSection from '$lib/components/ProfileSection.svelte';
-  import { profileSections } from '$lib/data/profile';
-  import type { ArchiveEra } from '$lib/types';
+  import ArchiveSection from '#lib/components/ArchiveSection.svelte';
+  import CTASection from '#lib/components/CTASection.svelte';
+  import HeroSection from '#lib/components/HeroSection.svelte';
+  import ProfileIconSprite from '#lib/components/ProfileIconSprite.svelte';
+  import ProfileSection from '#lib/components/ProfileSection.svelte';
+  import { profileSections } from '#lib/data/profile.ts';
+  import type { ArchiveEra } from '#lib/types.ts';
 
   export let data: { eras: ArchiveEra[] };
 </script>

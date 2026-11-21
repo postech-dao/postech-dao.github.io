@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ProfileCard from '$lib/components/ProfileCard.svelte';
-  import type { ProfileSectionData } from '$lib/types';
+  import ProfileCard from '#lib/components/ProfileCard.svelte';
+  import type { ProfileSectionData } from '#lib/types.ts';
   export let section: ProfileSectionData;
 </script>
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { withBase } from '$lib/utils/assets';
-  import type { MediumPost } from '$lib/types';
+  import { asset } from '$app/paths';
+  import type { MediumPost } from '#lib/types.ts';
 
   export let posts: MediumPost[] = [];
 
@@ -29,7 +29,7 @@
         {:else}
           <div class="article-featured">
             <a href={featured.url} target="_blank" rel="noopener noreferrer" class="article-featured__image">
-              <img src={featured.thumbnail || withBase('/images/poppin/6.png')} alt={featured.title} loading="lazy" />
+              <img src={featured.thumbnail || asset('images/poppin/6.png')} alt={featured.title} loading="lazy" />
               <span class="article-featured__image-arrow" aria-hidden="true">↗</span>
             </a>
             <div class="article-featured__content">
@@ -39,7 +39,7 @@
               </h3>
               {#if featured.summary}<p class="article-featured__description">{featured.summary}</p>{/if}
               <div class="article-author">
-                <div class="article-author__avatar"><img src={withBase('/images/logo/favicon.png')} alt={featured.author || 'PDAO'} /></div>
+                <div class="article-author__avatar"><img src={asset('images/logo/favicon.png')} alt={featured.author || 'PDAO'} /></div>
                 <span class="article-author__name">{featured.author || 'PDAO'}</span>
               </div>
             </div>
@@ -54,7 +54,7 @@
               <div class="article-item__date">{formatDate(post.publishedAt)}</div>
               <h4 class="article-item__title"><a href={post.url} target="_blank" rel="noopener noreferrer">{post.title}</a></h4>
               <div class="article-author">
-                <div class="article-author__avatar"><img src={withBase('/images/logo/favicon.png')} alt={post.author || 'PDAO'} /></div>
+                <div class="article-author__avatar"><img src={asset('images/logo/favicon.png')} alt={post.author || 'PDAO'} /></div>
                 <span class="article-author__name">{post.author || 'PDAO'}</span>
               </div>
             </div>

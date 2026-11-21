@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { base } from '$app/paths';
+import { asset } from '$app/paths';
 
 const BRAND_COLOR = 0xc80864;
 
@@ -80,7 +80,7 @@ export function initHero3D(): () => void {
   const render = () => renderer.render(scene, camera);
 
   new SVGLoader().load(
-    `${base}/images/logo/hero-outline.svg`,
+    asset('images/logo/hero-outline.svg'),
     ({ paths }) => {
       if (disposed) return;
       const shapes = paths.flatMap((path) => path.toShapes());
